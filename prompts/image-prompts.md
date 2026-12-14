@@ -47,7 +47,7 @@ Original design, no watermark.
 | el_ice | ice shard cluster |
 | el_arcane | violet chain lightning |
 | card_boss | horned demon head with red eyes |
-| lab_speed | double fast-forward arrows |
+| lab_speed | clock with speed lines |
 | sk_meteor | flaming meteor |
 | sk_frost | frost nova crystal burst |
 | sk_gold | golden aura around coins |
@@ -59,13 +59,19 @@ Original design, no watermark.
 | q_upgrade | double up chevrons |
 | q_progress | golden trophy |
 | shop_gems | pile of blue gems |
-| shop_pouch | coin pouch spilling coins |
+| shop_pouch | large sack overflowing with gold coins |
 | shop_chest | open treasure chest full of coins |
 | ui_lock | padlock |
 | ui_settings | gear |
 | ui_back | left arrow |
 | ui_pause | pause symbol |
 | ui_speed | fast-forward symbol |
+
+## 1-1. 시트 방식 (ChatGPT 사용 시 권장)
+4×4 격자 시트로 받아 잘라 쓴다. 배경은 투명 대신 단색 #0E1230으로 받는다(ChatGPT 투명 배경은 체크무늬가 그려지는 경우가 있음).
+- 시트 1 (완료): 재화 4, 메뉴 7, ui_lock, ui_settings, ui_back, ui_pause, ui_speed
+- 시트 2: st_atk st_spd st_crit st_critmul / st_multic st_multin st_hp st_regen / st_dr st_armor st_gold st_slow / st_range st_startgold el_fire el_ice
+- 시트 3: el_arcane card_boss lab_speed sk_meteor / sk_frost sk_gold sk_amp sk_thorn / sk_leech q_kill q_run q_upgrade / q_progress shop_gems shop_pouch shop_chest
 
 ## 2. 로비 배경
 
