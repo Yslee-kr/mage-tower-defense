@@ -1,0 +1,181 @@
+{
+  "_note": "모든 조정 수치의 기준 파일. 도구(Tapit 등)와 무관하게 이 파일을 기준으로 한다. 값은 대화에서 확정한 설계값이며 실제 Tapit 코드와 대조 전(2026-12-14). status: done=Tapit 반영 보고됨, planned=프롬프트만 작성됨.",
+  "GAME": {
+    "range": 250,
+    "projectileSpeed": 600,
+    "waveDelay": 2,
+    "spawnInterval": 0.8,
+    "graceSeconds": 8,
+    "firstAtkDelay": 0.6,
+    "healRadius": 190,
+    "coinPerWave": 1,
+    "spawnMargin": 60,
+    "spawnMaxDist": 560,
+    "minDmgRate": 0.2,
+    "devGold": 500,
+    "devMode": true
+  },
+  "WAVE": {
+    "baseCount": 8,
+    "countPerWave": 2,
+    "hpGrowth": 1.10,
+    "atkGrowth": 1.08,
+    "goldPerWaveStep": 3,
+    "bossEvery": 5,
+    "_formula": {
+      "count": "baseCount + wave * countPerWave",
+      "enemyHp": "enemy.hp * hpGrowth^(wave-1) * EPISODE.hpMul^(ep-1)",
+      "enemyAtk": "enemy.atk * atkGrowth^(wave-1) * EPISODE.atkMul^(ep-1)",
+      "killGold": "(enemy.gold + floor(wave / goldPerWaveStep)) * (1 + research.gold) * (1 + stat.goldR)",
+      "waveCoin": "coinPerWave * wave * EPISODE.coinMul^(ep-1)  (웨이브 클리어마다 누적, 판 종료 시 지급)"
+    }
+  },
+  "EPISODE": {
+    "waves": 20,
+    "hpMul": 2,
+    "atkMul": 1.5,
+    "coinMul": 2,
+    "_progress": "진행도 = (에피소드-1)*20 + 웨이브. 모든 해금(unlock)은 최고 진행도 기준"
+  },
+  "MILESTONES": [
+    { "wave": 5, "coin": 10 },
+    { "wave": 10, "coin": 30 },
+    { "wave": 15, "coin": 50 },
+    { "wave": 20, "coin": 100 }
+  ],
+  "_MILESTONES_note": "에피소드별로 최초 도달 시 1회. coin * EPISODE.coinMul^(ep-1)",
+  "DAMAGE_TO_CASTLE": "max(dmg * (1 - dr) - armor, dmg * GAME.minDmgRate)",
+  "ENEMIES": [
+    { "id": "normal", "name": "잡몹", "hp": 10, "atk": 2, "speed": 40, "atkInterval": 1, "gold": 2, "size": 1, "color": "#e0576b", "from": 1, "weight": 21 },
+    { "id": "fly", "name": "비행", "hp": 6, "atk": 2, "speed": 56, "atkInterval": 1.5, "gold": 2, "size": 0.85, "color": "#a96cf0", "from": 2, "weight": 12, "stop": 80, "air": 44 },
+    { "id": "shield", "name": "방어막", "hp": 10, "atk": 2, "speed": 28, "atkInterval": 1, "gold": 2, "size": 1.05, "color": "#4ea6dd", "from": 3, "weight": 7, "reduce": 0.30 },
+    { "id": "healer", "name": "힐러", "hp": 10, "atk": 0, "speed": 34, "atkInterval": 1, "gold": 3, "size": 0.95, "color": "#5ad38a", "from": 4, "add": true, "healPct": 0.05, "healCd": 3 },
+    { "id": "boss", "name": "보스", "hp": 100, "atk": 6, "speed": 24, "atkInterval": 1, "gold": 20, "size": 2, "color": "#ff9a3c", "boss": true, "reduce": 0.40, "smashCd": 8, "smashMul": 5 }
+  ],
+  "_ENEMIES_note": "일반 적은 from<=웨이브인 boss=false 행 중 weight 비율로 추첨. healer는 add 방식, boss는 bossEvery 배수 웨이브에 1마리 추가.",
+  "TABS": [
+    { "id": "atk", "name": "공격" },
+    { "id": "def", "name": "방어" },
+    { "id": "utl", "name": "유틸" },
+    { "id": "elem", "name": "속성" }
+  ],
+  "STATS": [
+    { "id": "atk", "name": "공격력", "tab": "atk", "base": 10, "inc": 2, "max": null, "cost": 10, "costMul": 1.15, "format": "소수1", "unlock": 0 },
+    { "id": "spd", "name": "공격 속도", "tab": "atk", "base": 1.0, "inc": 0.05, "max": 5.0, "cost": 15, "costMul": 1.18, "format": "소수2", "unlock": 0 },
+    { "id": "crit", "name": "치명타 확률", "tab": "atk", "base": 0, "inc": 0.01, "max": 0.5, "cost": 10, "costMul": 1.20, "format": "퍼센트", "unlock": 5 },
+    { "id": "critMul", "name": "치명타 배율", "tab": "atk", "base": 1.5, "inc": 0.1, "max": null, "cost": 10, "costMul": 1.20, "format": "배율", "unlock": 13 },
+    { "id": "multiC", "name": "다중 발사 확률", "tab": "atk", "base": 0, "inc": 0.02, "max": 0.8, "cost": 25, "costMul": 1.25, "format": "퍼센트", "unlock": 20 },
+    { "id": "multiN", "name": "다중 발사 수", "tab": "atk", "base": 2, "inc": 1, "max": 6, "cost": 100, "costMul": 2.00, "format": "정수", "unlock": 30 },
+    { "id": "hp", "name": "성 최대 체력", "tab": "def", "base": 100, "inc": 20, "max": 300, "cost": 20, "costMul": 1.25, "format": "정수", "unlock": 0 },
+    { "id": "regen", "name": "초당 회복", "tab": "def", "base": 0, "inc": 0.5, "max": 5, "cost": 25, "costMul": 1.30, "format": "소수1", "unlock": 0 },
+    { "id": "dr", "name": "피해 감소", "tab": "def", "base": 0, "inc": 0.03, "max": 0.45, "cost": 30, "costMul": 1.35, "format": "퍼센트", "unlock": 10 },
+    { "id": "armor", "name": "방어력", "tab": "def", "base": 0, "inc": 0.5, "max": 10, "cost": 25, "costMul": 1.25, "format": "소수1", "unlock": 13 },
+    { "id": "goldR", "name": "골드 획득", "tab": "utl", "base": 0, "inc": 0.05, "max": 0.5, "cost": 20, "costMul": 1.20, "format": "퍼센트", "unlock": 8 },
+    { "id": "slow", "name": "적 감속", "tab": "utl", "base": 0, "inc": 0.03, "max": 0.25, "cost": 25, "costMul": 1.25, "format": "퍼센트", "unlock": 25 },
+    { "id": "range", "name": "사거리", "tab": "utl", "base": 0, "inc": 12, "max": 120, "cost": 20, "costMul": 1.22, "format": "정수", "unlock": 16 },
+    { "id": "fireChance", "name": "화염 확률", "tab": "elem", "base": 0, "inc": 0.02, "max": 0.30, "cost": 15, "costMul": 1.20, "format": "퍼센트", "unlock": 7 },
+    { "id": "fireMul", "name": "광역 피해", "tab": "elem", "base": 0.30, "inc": 0.05, "max": 1.00, "cost": 20, "costMul": 1.22, "format": "퍼센트", "unlock": 7 },
+    { "id": "fireRad", "name": "광역 범위", "tab": "elem", "base": 40, "inc": 4, "max": 80, "cost": 20, "costMul": 1.25, "format": "정수", "unlock": 7 },
+    { "id": "iceChance", "name": "얼음 확률", "tab": "elem", "base": 0, "inc": 0.02, "max": 0.30, "cost": 15, "costMul": 1.20, "format": "퍼센트", "unlock": 15 },
+    { "id": "iceMul", "name": "감속률", "tab": "elem", "base": 0.30, "inc": 0.03, "max": 0.60, "cost": 20, "costMul": 1.22, "format": "퍼센트", "unlock": 15 },
+    { "id": "iceTime", "name": "감속 시간", "tab": "elem", "base": 1.0, "inc": 0.1, "max": 3.0, "cost": 20, "costMul": 1.25, "format": "소수1", "unlock": 15 },
+    { "id": "arcChance", "name": "마법진 확률", "tab": "elem", "base": 0, "inc": 0.02, "max": 0.30, "cost": 15, "costMul": 1.20, "format": "퍼센트", "unlock": 22 },
+    { "id": "arcMul", "name": "연쇄 피해", "tab": "elem", "base": 0.50, "inc": 0.05, "max": 1.00, "cost": 20, "costMul": 1.22, "format": "퍼센트", "unlock": 22 },
+    { "id": "arcCount", "name": "연쇄 수", "tab": "elem", "base": 1, "inc": 1, "max": 4, "cost": 150, "costMul": 2.00, "format": "정수", "unlock": 22 }
+  ],
+  "_STATS_formula": {
+    "value": "min(base + inGameLv * inc, max) + workshopBonus, 이후 연구·카드·스킬 배율 곱",
+    "cost": "ceil(cost * costMul^inGameLv)",
+    "locked": "unlock > 최고 진행도인 스탯은 칸을 그리지 않고 base만 반환"
+  },
+  "ELEMENTS": {
+    "_rule": "탄마다 난수 1회: 화염 확률 → 얼음 확률 → 마법진 확률 구간 순, 나머지는 기본 탄(흰색). 다중 발사 시 탄마다 판정.",
+    "fire": { "name": "화염", "color": "기존 화염 색", "effect": "반경 fireRad 안의 다른 적에게 본 피해 × fireMul (본 대상 제외)" },
+    "ice": { "name": "얼음", "color": "하늘색", "effect": "iceTime초 동안 감속 배율 (1 - iceMul). 이동·선회·공격 간격·보스 일격·힐러 회복 모두 적용, 재적중 시 시간 갱신" },
+    "arcane": { "name": "마법진", "color": "보라색", "effect": "발동 시 항상 연쇄. 사거리 안에서 본 대상과 가까운 순 arcCount마리에게 본 피해 × arcMul, 재연쇄 없음" }
+  },
+  "WORKSHOP": [
+    { "id": "atk", "name": "공격력", "tab": "atk", "perLv": 2, "cost": 10, "costMul": 1.35 },
+    { "id": "spd", "name": "공격 속도", "tab": "atk", "perLv": 0.04, "cost": 15, "costMul": 1.35 },
+    { "id": "hp", "name": "성 최대 체력", "tab": "def", "perLv": 20, "cost": 20, "costMul": 1.45 },
+    { "id": "startGold", "name": "시작 골드", "tab": "utl", "perLv": 5, "cost": 25, "costMul": 1.55 }
+  ],
+  "_WORKSHOP_note": "코인 사용. Tapit 코드에서는 CONFIG.SHOP. 공방 보너스에는 상한 없음.",
+  "CURRENCIES": [
+    { "id": "gold", "name": "골드", "scope": "인게임(판 종료 시 초기화)" },
+    { "id": "coin", "name": "코인", "scope": "계정" },
+    { "id": "gem", "name": "보석", "scope": "계정" },
+    { "id": "mana", "name": "마나석", "scope": "계정, 진행도 30부터 표시", "status": "planned" }
+  ],
+  "NAV": [
+    { "id": "battle", "name": "전투", "short": "전투", "unlock": 0 },
+    { "id": "upgrade", "name": "영구 강화", "short": "강화", "unlock": 0 },
+    { "id": "card", "name": "카드", "short": "카드", "unlock": 25 },
+    { "id": "lab", "name": "연구소", "short": "연구", "unlock": 20 },
+    { "id": "skill", "name": "스킬", "short": "스킬", "unlock": 30, "status": "planned" },
+    { "id": "quest", "name": "임무", "short": "임무", "unlock": 0 },
+    { "id": "shop", "name": "상점", "short": "상점", "unlock": 20 }
+  ],
+  "QUESTS": [
+    { "id": "dKill", "type": "daily", "record": "적 처치", "goal": [300], "reward": [{ "gem": 10 }] },
+    { "id": "dRun", "type": "daily", "record": "판 수", "goal": [3], "reward": [{ "gem": 10 }] },
+    { "id": "dUp", "type": "daily", "record": "강화 구매", "goal": [30], "reward": [{ "gem": 10 }] },
+    { "id": "aKill", "type": "achv", "record": "적 처치", "goal": [1000, 5000, 20000], "reward": [{ "gem": 20 }, { "gem": 40 }, { "gem": 80 }] },
+    { "id": "aBoss", "type": "achv", "record": "보스 처치", "goal": [10, 50, 200], "reward": [{ "gem": 20 }, { "gem": 40 }, { "gem": 80 }] },
+    { "id": "aProg", "type": "achv", "record": "최고 진행도", "goal": [20, 40, 60], "reward": [{ "gem": 50 }, { "gem": 100 }, { "gem": 150 }] }
+  ],
+  "_QUESTS_note": "일일 기록은 기기 현지 날짜가 바뀌면 0",
+  "LAB": {
+    "slotCost": [0, 100, 400],
+    "instantGemPerMinutes": 5,
+    "_instant": "max(1, ceil(남은 분 / 5)) 보석",
+    "_progress": "끝 시각 저장 방식, 게임 종료 중에도 진행"
+  },
+  "RESEARCH": [
+    { "id": "rAtk", "name": "공격력", "target": "공격력 %", "perLv": 0.03, "max": 20, "cost": 50, "costMul": 1.55, "time": 60, "timeMul": 1.45 },
+    { "id": "rHp", "name": "성 체력", "target": "성 최대 체력 %", "perLv": 0.03, "max": 20, "cost": 50, "costMul": 1.55, "time": 60, "timeMul": 1.45 },
+    { "id": "rGold", "name": "골드 획득", "target": "골드 %", "perLv": 0.03, "max": 20, "cost": 60, "costMul": 1.55, "time": 60, "timeMul": 1.45 },
+    { "id": "rCoin", "name": "코인 획득", "target": "코인 %", "perLv": 0.05, "max": 20, "cost": 80, "costMul": 1.60, "time": 90, "timeMul": 1.45 },
+    { "id": "rSpeed", "name": "게임 속도", "target": "최대 배속 +", "perLv": 0.25, "max": 4, "cost": 200, "costMul": 2.5, "time": 600, "timeMul": 2.0 }
+  ],
+  "CARD": {
+    "rarityRate": { "일반": 0.70, "희귀": 0.25, "에픽": 0.05 },
+    "drawCost": { "x1": 20, "x10": 180 },
+    "levelUpCopies": [3, 5, 8, 12],
+    "slotCost": [0, 50, 100, 200]
+  },
+  "CARDS": [
+    { "id": "cAtk", "name": "공격력", "rarity": "일반", "target": "공격력 배율", "lv": [1.20, 1.30, 1.40, 1.50, 1.60] },
+    { "id": "cSpd", "name": "공격 속도", "rarity": "일반", "target": "공격 속도 배율", "lv": [1.10, 1.15, 1.20, 1.25, 1.30] },
+    { "id": "cHp", "name": "성 체력", "rarity": "일반", "target": "성 최대 체력 배율", "lv": [1.20, 1.30, 1.40, 1.50, 1.60] },
+    { "id": "cCoin", "name": "코인", "rarity": "일반", "target": "코인 획득 배율", "lv": [1.10, 1.15, 1.20, 1.25, 1.30] },
+    { "id": "cCrit", "name": "치명타", "rarity": "희귀", "target": "치명타 확률 +%p", "lv": [0.05, 0.06, 0.07, 0.08, 0.10] },
+    { "id": "cRegen", "name": "재생", "rarity": "희귀", "target": "초당 회복 배율", "lv": [1.5, 1.75, 2.0, 2.25, 2.5] },
+    { "id": "cBoss", "name": "보스 사냥", "rarity": "에픽", "target": "보스에게 주는 피해 배율", "lv": [1.5, 1.75, 2.0, 2.25, 2.5] }
+  ],
+  "STORE": [
+    { "id": "freeGem", "name": "무료 보석", "price": 0, "reward": "보석 5", "limit": "하루 1회" },
+    { "id": "coinS", "name": "코인 꾸러미", "price": 10, "reward": "코인 max(100, 최고 진행도 × 10)", "limit": null },
+    { "id": "coinL", "name": "코인 상자", "price": 50, "reward": "코인 max(600, 최고 진행도 × 60)", "limit": null }
+  ],
+  "MANA": {
+    "status": "planned",
+    "unlockProgress": 30,
+    "unlockGift": 10,
+    "bossDrop": "에피소드 번호",
+    "firstClear": "10 × 에피소드 번호"
+  },
+  "SKILLS": {
+    "status": "planned",
+    "unlockCost": "10 × 2^(n-1) 마나석 (n번째로 여는 스킬)",
+    "upgradeCost": "ceil(3 × 1.4^레벨) 마나석",
+    "list": [
+      { "id": "aMeteor", "name": "운석 낙하", "type": "active", "attrs": [{ "name": "피해 배율", "base": 5, "inc": 1, "max": 25 }, { "name": "쿨타임", "base": 60, "inc": -1.5, "max": 30 }] },
+      { "id": "aFrost", "name": "빙결 파동", "type": "active", "attrs": [{ "name": "정지 시간", "base": 2, "inc": 0.15, "max": 5 }, { "name": "쿨타임", "base": 60, "inc": -1.5, "max": 30 }] },
+      { "id": "aGold", "name": "황금 마력", "type": "active", "attrs": [{ "name": "획득 배율", "base": 1.5, "inc": 0.075, "max": 3.0 }, { "name": "지속", "base": 10, "inc": 0.5, "max": 20 }], "cooldown": 90 },
+      { "id": "pAmp", "name": "마력 증폭", "type": "passive", "attrs": [{ "name": "공격력 +%", "base": 0.05, "inc": 0.05, "max": 1.00 }] },
+      { "id": "pThorn", "name": "가시 마법진", "type": "passive", "attrs": [{ "name": "반사 %", "base": 0.05, "inc": 0.035, "max": 0.40 }], "_note": "성을 공격한 적에게 그 적 최대 체력 × %, 보스는 절반" },
+      { "id": "pLeech", "name": "생명 흡수", "type": "passive", "attrs": [{ "name": "흡수 %", "base": 0.01, "inc": 0.005, "max": 0.10 }] }
+    ]
+  }
+}
