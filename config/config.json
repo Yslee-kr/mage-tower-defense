@@ -92,7 +92,7 @@
     "_rule": "탄마다 난수 1회: 화염 확률 → 얼음 확률 → 마법진 확률 구간 순, 나머지는 기본 탄(흰색). 다중 발사 시 탄마다 판정.",
     "fire": { "name": "화염", "color": "기존 화염 색", "effect": "반경 fireRad 안의 다른 적에게 본 피해 × fireMul (본 대상 제외)" },
     "ice": { "name": "얼음", "color": "하늘색", "effect": "iceTime초 동안 감속 배율 (1 - iceMul). 이동·선회·공격 간격·보스 일격·힐러 회복 모두 적용, 재적중 시 시간 갱신" },
-    "arcane": { "name": "마법진", "color": "보라색", "effect": "발동 시 항상 연쇄. 사거리 안에서 본 대상과 가까운 순 arcCount마리에게 본 피해 × arcMul, 재연쇄 없음" }
+    "arcane": { "name": "마법진", "color": "보라색", "effect": "발동 시 항상 연쇄. 사거리 안에서 본 대상을 제외하고 가까운 순 arcCount마리에게 본 피해 × arcMul, 재연쇄 없음" }
   },
   "WORKSHOP": [
     { "id": "atk", "name": "공격력", "tab": "atk", "perLv": 2, "cost": 10, "costMul": 1.35 },
