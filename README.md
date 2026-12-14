@@ -15,6 +15,7 @@
 | `docs/ui.md` | 색상, 화면별 배치, 시안 오류 목록 |
 | `docs/decisions.md` | 지금까지의 결정과 이유 |
 | `docs/reference.md` | 참고 자료 요약과 출처 |
+| `prompts/universal-build.md` | 어느 도구에서나 쓰는 단계별 제작 프롬프트 (단계 1~11, 수치 변경·점검 양식) |
 | `prompts/tapit-common-rule.md` | Tapit 요청 공통 규칙 |
 | `prompts/image-prompts.md` | 화면 시안·아이콘·배경 이미지 생성 프롬프트 |
 | `assets/mockups/` | AI 생성 화면 시안 8장 (배치·색 참고용, 일부 내용 오류는 `docs/ui.md` 참고) |
