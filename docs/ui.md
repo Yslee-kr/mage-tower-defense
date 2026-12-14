@@ -45,3 +45,22 @@ ui_lock ui_settings ui_back ui_pause ui_speed
 bg_lobby logo
 ```
 재사용: 카드 cAtk→st_atk, cSpd→st_spd, cHp→st_hp, cCoin→cur_coin, cCrit→st_crit, cRegen→st_regen, cBoss→card_boss / 연구 rAtk→st_atk, rHp→st_hp, rGold→st_gold, rCoin→cur_coin, rSpeed→lab_speed / 임무 dKill·aKill→q_kill, dRun→q_run, dUp→q_upgrade, aBoss→card_boss, aProg→q_progress
+
+## 이펙트 그림 (assets/fx, 256px 투명 PNG)
+원본 검은 배경 시트: `assets/icon-sheets/sheet4_fx_black.png` (더하기 합성용)
+
+| id | 용도 |
+|---|---|
+| fx_bolt_basic / fire / ice / arcane | 탑 탄 4종 |
+| fx_hit_basic / fire / ice / arcane | 명중 4종 |
+| fx_lightning | 마법진 연쇄 번개 (늘려서 사용) |
+| fx_frost_ring | 빙결 파동 |
+| fx_gold_ring | 황금 마력 (보라색으로 바꿔 마력 증폭에도 사용) |
+| fx_meteor_blast | 운석 낙하 폭발 (떨어지는 운석은 fx_bolt_fire 또는 sk_meteor) |
+| fx_thorn_circle | 가시 마법진 바닥 문양 |
+| fx_heal | 힐러 회복 |
+| fx_shield | 방어막 적 보호막 |
+| fx_warning | 보스 일격 경고 |
+
+고리 4종(frost_ring, gold_ring, thorn_circle, warning)은 비스듬한 시점의 타원으로 그려짐. 정면 위 2D 시점이면 세로로 늘려 원으로 맞춘다.
+코드로 그리는 것: 생명 흡수 입자, 탑 피격 섬광, 적 처치 소멸, 피해 숫자, 해금 알림, 얼어붙은 적 색.
