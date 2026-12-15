@@ -15,6 +15,7 @@
 | `docs/ui.md` | 색상, 화면별 배치, 시안 오류 목록 |
 | `docs/decisions.md` | 지금까지의 결정과 이유 |
 | `docs/reference.md` | 참고 자료 요약과 출처 |
+| `prompts/handoff.md` | 다른 도구·새 대화로 전체 작업을 넘기는 인계 프롬프트 |
 | `prompts/universal-build.md` | 어느 도구에서나 쓰는 단계별 제작 프롬프트 (단계 1~11, 수치 변경·점검 양식) |
 | `prompts/tapit-common-rule.md` | Tapit 요청 공통 규칙 |
 | `prompts/image-prompts.md` | 화면 시안·아이콘·배경 이미지 생성 프롬프트 |
@@ -22,7 +23,10 @@
 | `assets/icons/` | 아이콘 (생성 예정) |
 | `sim/` | 밸런스 근사 시뮬레이션 코드 (Python) |
 
-## 현재 상태 (2026-12-14)
+## 현재 상태 (2026-12-15)
+
+새 도구에서 `prompts/universal-build.md` 단계 1~5 완료(전투, 인게임 강화·해금, 속성, 에피소드·코인·저장, 로비·영구 강화). 다음은 단계 6. 아래 표는 Tapit 버전 기준 기록.
+
 
 | 시스템 | 상태 |
 |---|---|
