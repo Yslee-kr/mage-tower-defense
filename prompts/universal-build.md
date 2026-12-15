@@ -280,6 +280,36 @@
 4. 카드 등급 테두리는 아이콘이 아니라 코드로 그림.
 ```
 
+## 단계 12 — 사운드
+
+```
+[요청: 단계 12 — 사운드]
+1. CONFIG.SFX 표(id, 상황, 최소 재생 간격, 음량)와 CONFIG.BGM 표로 관리. 소리는 도구의 Sound effects / Music 기능에서 상황에 맞는 것을 골라 연결하고, 빈 값이면 소리 없음.
+   | id | 상황 | 최소 간격(초) |
+   | sfx_shoot | 탑 탄 발사 | 0.08 |
+   | sfx_hit | 일반 명중 | 0.05 |
+   | sfx_crit | 치명타 명중 | 0.1 |
+   | sfx_fire / sfx_ice / sfx_arcane | 속성 발동 | 0.1 |
+   | sfx_kill | 적 처치 | 0.05 |
+   | sfx_boss_spawn | 보스 등장 | - |
+   | sfx_boss_smash | 보스 일격 | - |
+   | sfx_castle_hit | 탑 피격 | 0.3 |
+   | sfx_wave_clear | 웨이브 클리어 | - |
+   | sfx_upgrade | 강화 구매 | - |
+   | sfx_unlock | 새 해금 알림 | - |
+   | sfx_coin | 코인·보석 획득 | 0.1 |
+   | sfx_button | 버튼·탭 누름 | - |
+   | sfx_gameover | 게임 오버 | - |
+   | sfx_episode_clear | 에피소드 클리어 | - |
+   | sfx_skill_meteor / sfx_skill_frost / sfx_skill_gold | 액티브 스킬 | - |
+   | bgm_lobby | 로비·메뉴 화면 배경음 | 반복 |
+   | bgm_battle | 전투 배경음 | 반복 |
+2. 같은 소리가 최소 간격 안에 다시 나면 생략(5배속에서도 소리가 겹쳐 터지지 않게).
+3. 설정 팝업에 배경음·효과음 각각 음량 조절(0~100%)과 끄기. 저장.
+4. 일시정지 중에는 효과음 정지, 배경음은 작게.
+5. 아직 없는 기능(스킬 등)의 소리는 표에만 두고 해당 기능이 생길 때 연결.
+```
+
 ---
 
 ## [수치 변경 요청] 양식
