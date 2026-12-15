@@ -15,6 +15,8 @@
 | `docs/ui.md` | 색상, 화면별 배치, 시안 오류 목록 |
 | `docs/decisions.md` | 지금까지의 결정과 이유 |
 | `docs/reference.md` | 참고 자료 요약과 출처 |
+| `prompts/stages/` | **복사해서 바로 보내는 단계별 프롬프트** (목록과 주소: prompts/stages/README.md) |
+| `prompts/sent/` | 대화 중 작성한 일회성 프롬프트 기록 |
 | `prompts/handoff.md` | 다른 도구·새 대화로 전체 작업을 넘기는 인계 프롬프트 |
 | `prompts/universal-build.md` | 어느 도구에서나 쓰는 단계별 제작 프롬프트 (단계 1~11, 수치 변경·점검 양식) |
 | `prompts/tapit-common-rule.md` | Tapit 요청 공통 규칙 |
